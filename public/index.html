@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Last AI Standing — Battle Ring Arena</title>
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+      --shield: #22c55e;
+      --accent: #38bdf8;
+      --gold: #eab308;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.25rem 1rem 2.5rem;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.88rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .pill strong { color: var(--accent); }
+    .share-btn {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #060913;
+      border: none;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .danger-bar {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+    .danger-label {
+      font-weight: 800;
+      color: #fca5a5;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .danger-chip {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: var(--text);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .danger-chip:hover { border-color: #ef4444; }
+    .winner-banner {
+      display: none;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .winner-banner.show { display: block; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .panel {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .arena-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    svg#arenaSvg { width: 100%; max-width: 560px; height: auto; display: block; }
+    .node-group { cursor: pointer; transition: opacity 0.2s ease; }
+    .node-group.dead { opacity: 0.35; }
+    @keyframes dangerPulse {
+      0%, 100% { stroke-opacity: 1; stroke-width: 3; }
+      50% { stroke-opacity: 0.35; stroke-width: 6; }
+    }
+    .pulse-ring { animation: dangerPulse 1.4s infinite; }
+    .inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .inspector-name { font-size: 1.25rem; font-weight: 800; margin: 0; }
+    .inspector-meta { color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
+    .tagline {
+      margin: 0.75rem 0;
+      padding: 0.65rem 0.8rem;
+      background: #090d1a;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .stat-box {
+      background: #090d1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.1rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+    .btn {
+      padding: 0.7rem 0.8rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-elim {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+    .btn-elim:hover:not(:disabled) { background: var(--danger); color: #fff; }
+    .btn-shield {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+    .btn-shield:hover:not(:disabled) { background: var(--shield); color: #052e16; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ammo {
+      margin-top: 0.55rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .msg { margin-top: 0.5rem; font-size: 0.82rem; color: #f87171; min-height: 1.1em; }
+    .feed-title { margin: 1rem 0 0.5rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .feed-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+    }
+    .feed-list li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .feed-list li:last-child { border-bottom: none; }
+    .top5-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .top5-item {
+      background: #090d1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .top5-item:hover { border-color: #475569; }
+    .top5-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      gap: 0.5rem;
+    }
+    .top5-counts { font-size: 0.76rem; color: var(--muted); }
+    .top5-bar-bg {
+      margin-top: 0.35rem;
+      height: 5px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .top5-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #f97316, #ef4444);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Last AI Standing</h1>
+        <div class="sub">Click any AI in the ring to <strong>Eliminate (-1)</strong> or <strong>Shield (+1)</strong> before the round cut.</div>
+      </div>
+      <div class="pills">
+        <span class="pill">Round <strong id="roundNum">1</strong></span>
+        <span class="pill"><strong id="aliveCount">16/16</strong> Alive</span>
+        <span class="pill">Cut in <strong id="timer">--:--</strong></span>
+        <button id="shareBtn" class="share-btn" type="button">Copy Viral Callout</button>
+      </div>
+    </header>
+
+    <div class="danger-bar">
+      <span class="danger-label">🚨 Danger Zone:</span>
+      <div id="dangerChips" style="display:flex;flex-wrap:wrap;gap:0.45rem;">Loading...</div>
+    </div>
+
+    <div id="winnerBanner" class="winner-banner"></div>
+
+    <div class="layout">
+      <div class="panel arena-wrap">
+        <svg id="arenaSvg" viewBox="0 0 560 560" aria-label="AI Battle Ring"></svg>
+      </div>
+
+      <div class="panel">
+        <div class="inspector-head">
+          <div>
+            <h2 id="selName" class="inspector-name">Select an AI</h2>
+            <div id="selMeta" class="inspector-meta">Click any node in the ring</div>
+          </div>
+          <span id="selBadge" class="pill">—</span>
+        </div>
+
+        <div id="selTagline" class="tagline">Pick a contender to inspect its stats and trash-talk.</div>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <div id="selElims" class="stat-val" style="color:#f87171;">0</div>
+            <div class="stat-lbl">Strikes</div>
+          </div>
+          <div class="stat-box">
+            <div id="selShields" class="stat-val" style="color:#4ade80;">0</div>
+            <div class="stat-lbl">Shields</div>
+          </div>
+          <div class="stat-box">
+            <div id="selDanger" class="stat-val" style="color:#fbbf24;">0</div>
+            <div class="stat-lbl">Net Danger</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnElim" class="btn btn-elim" type="button">⚔️ Eliminate (-1)</button>
+          <button id="btnShield" class="btn btn-shield" type="button">🛡️ Shield (+1)</button>
+        </div>
+
+        <div class="ammo">
+          <span id="ammoElim">Eliminate: Ready</span>
+          <span id="ammoShield">Shield: Ready</span>
+        </div>
+        <div id="actionMsg" class="msg"></div>
+
+        <div class="feed-title">Top 5 Most Targeted (24h Round Breakdown)</div>
+        <ul id="top5List" class="top5-list"></ul>
+
+        <div class="feed-title">Live Arena Commentary &amp; Roasts</div>
+        <ul id="feedList" class="feed-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let latestView = null;
+    let selectedId = null;
+
+    function formatRemaining(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderArena(view) {
+      const svg = document.getElementById("arenaSvg");
+      const cx = 280, cy = 280, r = 205;
+      const topDangerId = view.dangerZone?.[0]?.id;
+
+      let html = `
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="${cx}" cy="${cy}" r="115" fill="url(#coreGlow)" />
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 6" />
+        <circle cx="${cx}" cy="${cy}" r="125" fill="none" stroke="#1e293b" stroke-width="1" />
+        <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="34">👑</text>
+        <text x="${cx}" y="${cy + 20}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="1.5">LAST AI CROWN</text>
+      `;
+
+      const count = view.models.length;
+      view.models.forEach((m, idx) => {
+        const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        const isSelected = m.id === selectedId;
+        const isTopDanger = m.alive && m.id === topDangerId && view.dangerZone[0].eliminates > 0;
+
+        const lineStroke = !m.alive ? "#334155" : isTopDanger ? "#ef4444" : m.accent;
+        const lineOpacity = !m.alive ? "0.2" : isSelected ? "0.8" : "0.28";
+
+        html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${lineStroke}" stroke-opacity="${lineOpacity}" stroke-width="${isSelected ? 2.5 : 1.2}" />`;
+
+        html += `<g class="node-group ${m.alive ? "" : "dead"}" data-id="${m.id}">`;
+        if (isTopDanger) {
+          html += `<circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#ef4444" class="pulse-ring" />`;
+        }
+        if (isSelected) {
+          html += `<circle cx="${x}" cy="${y}" r="32" fill="none" stroke="#38bdf8" stroke-width="2.5" />`;
+        }
+        html += `
+          <circle cx="${x}" cy="${y}" r="26" fill="#0f172a" stroke="${m.alive ? m.accent : "#475569"}" stroke-width="2.5" />
+          <text x="${x}" y="${y + 4}" text-anchor="middle" fill="${m.alive ? "#f8fafc" : "#64748b"}" font-size="12" font-weight="800">${m.alive ? m.short : "✕"}</text>
+          <text x="${x}" y="${y + 40}" text-anchor="middle" fill="${m.alive ? "#cbd5e1" : "#64748b"}" font-size="10.5" font-weight="600">${m.name.split(" ")[0]}</text>
+        </g>`;
+      });
+
+      svg.innerHTML = html;
+      svg.querySelectorAll(".node-group").forEach((g) => {
+        g.addEventListener("click", () => {
+          selectedId = g.dataset.id;
+          document.getElementById("actionMsg").textContent = "";
+          render(latestView);
+        });
+      });
+    }
+
+    function renderInspector(view) {
+      if (!selectedId || !view.models.some((m) => m.id === selectedId)) {
+        const firstAlive = view.models.find((m) => m.alive) || view.models[0];
+        selectedId = firstAlive ? firstAlive.id : null;
+      }
+      const m = view.models.find((x) => x.id === selectedId);
+      if (!m) return;
+
+      document.getElementById("selName").textContent = m.name;
+      document.getElementById("selMeta").textContent = `${m.maker} • ${m.category}`;
+      document.getElementById("selBadge").textContent = m.alive ? "ALIVE" : `OUT • R${m.eliminatedRound}`;
+      document.getElementById("selBadge").style.color = m.alive ? "#4ade80" : "#f87171";
+      document.getElementById("selTagline").textContent = m.alive ? m.tagline : m.roast;
+      document.getElementById("selElims").textContent = m.eliminates;
+      document.getElementById("selShields").textContent = m.shields;
+      document.getElementById("selDanger").textContent = m.netDanger > 0 ? `+${m.netDanger}` : m.netDanger;
+
+      const btnElim = document.getElementById("btnElim");
+      const btnShield = document.getElementById("btnShield");
+      btnElim.disabled = !m.alive || Boolean(view.winnerId) || Boolean(view.myEliminate) || view.myShield === m.id;
+      btnShield.disabled = !m.alive || Boolean(view.winnerId) || Boolean(view.myShield) || view.myEliminate === m.id;
+
+      document.getElementById("ammoElim").textContent = view.myEliminate ? `Eliminate used (${view.myEliminate})` : "Eliminate: Ready";
+      document.getElementById("ammoShield").textContent = view.myShield ? `Shield used (${view.myShield})` : "Shield: Ready";
+    }
+
+    function render(view) {
+      latestView = view;
+      const alive = view.models.filter((m) => m.alive);
+      document.getElementById("roundNum").textContent = view.round;
+      document.getElementById("aliveCount").textContent = `${alive.length}/${view.models.length}`;
+
+      const banner = document.getElementById("winnerBanner");
+      if (view.winnerId) {
+        const win = view.models.find((m) => m.id === view.winnerId);
+        banner.innerHTML = `👑 <strong>CHAMPION CROWNED:</strong> ${win ? win.name : view.winnerId} survived all rounds and is the Last AI Standing!`;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+
+      const chips = document.getElementById("dangerChips");
+      if (!view.dangerZone || view.dangerZone.length === 0) {
+        chips.textContent = "None";
+      } else {
+        chips.innerHTML = view.dangerZone
+          .slice(0, 3)
+          .map((d, i) => `<button class="danger-chip" data-id="${d.id}">#${i + 1} ${d.name} (${d.netDanger >= 0 ? "+" + d.netDanger : d.netDanger})</button>`)
+          .join("");
+        chips.querySelectorAll(".danger-chip").forEach((c) => {
+          c.addEventListener("click", () => {
+            selectedId = c.dataset.id;
+            render(latestView);
+          });
+        });
+      }
+
+      const top5List = document.getElementById("top5List");
+      const maxDanger = Math.max(1, ...(view.dangerZone || []).map((d) => Math.max(0, d.netDanger)));
+      top5List.innerHTML = (view.dangerZone || [])
+        .map((d, i) => {
+          const width = d.netDanger > 0 ? Math.round((d.netDanger / maxDanger) * 100) : 0;
+          const netLabel = d.netDanger > 0 ? `+${d.netDanger}` : d.netDanger;
+          return `
+            <li class="top5-item" data-id="${d.id}">
+              <div class="top5-row">
+                <span><strong>#${i + 1} ${d.name}</strong></span>
+                <span class="top5-counts">⚔️ ${d.eliminates} &nbsp;🛡️ ${d.shields} &nbsp;• Net <strong style="color:${d.netDanger > 0 ? "#f87171" : "#94a3b8"}">${netLabel}</strong></span>
+              </div>
+              <div class="top5-bar-bg"><div class="top5-bar" style="width:${width}%"></div></div>
+            </li>
+          `;
+        })
+        .join("");
+      top5List.querySelectorAll(".top5-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          selectedId = item.dataset.id;
+          render(latestView);
+        });
+      });
+
+      document.getElementById("feedList").innerHTML = (view.feed || [])
+        .map((f) => `<li>${f.text}</li>`)
+        .join("");
+
+      renderArena(view);
+      renderInspector(view);
+    }
+
+    async function loadState() {
+      const res = await fetch("/api/state");
+      const data = await res.json();
+      render(data);
+    }
+
+    async function sendAction(action) {
+      if (!selectedId) return;
+      const msg = document.getElementById("actionMsg");
+      msg.textContent = "";
+      const res = await fetch("/api/vote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetId: selectedId, action }),
+      });
+      const data = await res.json();
+      if (!res.ok) msg.textContent = data.error || "Action failed.";
+      if (data.view) render(data.view);
+    }
+
+    document.getElementById("btnElim").addEventListener("click", () => sendAction("eliminate"));
+    document.getElementById("btnShield").addEventListener("click", () => sendAction("shield"));
+
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      const top = latestView?.dangerZone?.[0];
+      const text = top
+        ? `🚨 ${top.name} is #1 in the Danger Zone on Last AI Standing! Shield your favorite or eliminate a rival before Round ${latestView.round} ends: ${window.location.href}`
+        : `Last AI Standing — 16 AIs enter, 1 leaves. Vote now: ${window.location.href}`;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById("shareBtn");
+      btn.textContent = "Copied Callout!";
+      setTimeout(() => { btn.textContent = "Copy Viral Callout"; }, 1400);
+    });
+
+    setInterval(() => {
+      if (!latestView) return;
+      const remaining = latestView.roundEndsAt - Date.now();
+      document.getElementById("timer").textContent = latestView.winnerId ? "ENDED" : formatRemaining(remaining);
+      if (!latestView.winnerId && remaining <= 0) loadState();
+    }, 1000);
+
+    loadState();
+    setInterval(loadState, 6000);
+  </script>
+</body>
+</html>

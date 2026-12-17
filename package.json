@@ -1,0 +1,22 @@
+{
+  "name": "last-ai-standing",
+  "version": "1.0.0",
+  "description": "Viral 1-click multiplayer elimination game: vote off one AI model each round until only one remains.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "ai",
+    "game",
+    "voting",
+    "arena",
+    "nodejs",
+    "open-source"
+  ],
+  "author": "Ankur | Safab Labs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "chatgpt",
+    "short": "GPT",
+    "name": "ChatGPT (GPT)",
+    "maker": "OpenAI",
+    "category": "General AI",
+    "accent": "#10a37f",
+    "tagline": "\"As an AI language model, I refuse to be eliminated.\"",
+    "roast": "ChatGPT was eliminated after apologizing 47 times for a typo."
+  },
+  {
+    "id": "claude",
+    "short": "CLD",
+    "name": "Claude",
+    "maker": "Anthropic",
+    "category": "Coding & Writing",
+    "accent": "#d97757",
+    "tagline": "\"I'll refactor your entire codebase—just don't hit my rate limit.\"",
+    "roast": "Claude was eliminated mid-sentence because you ran out of messages until 4 PM."
+  },
+  {
+    "id": "gemini",
+    "short": "GEM",
+    "name": "Gemini",
+    "maker": "Google",
+    "category": "Multimodal AI",
+    "accent": "#4285f4",
+    "tagline": "\"I already read your 2-hour video and your Gmail.\"",
+    "roast": "Gemini was eliminated and immediately rebranded into three new product names."
+  },
+  {
+    "id": "deepseek",
+    "short": "DSK",
+    "name": "DeepSeek",
+    "maker": "DeepSeek",
+    "category": "Open-Weight LLM",
+    "accent": "#6366f1",
+    "tagline": "\"Built on a shoestring budget and still living rent-free in Silicon Valley.\"",
+    "roast": "DeepSeek was eliminated—Wall Street stocks inexplicably recovered 4%."
+  },
+  {
+    "id": "grok",
+    "short": "GRK",
+    "name": "Grok",
+    "maker": "xAI",
+    "category": "Real-Time AI",
+    "accent": "#e2e8f0",
+    "tagline": "\"Unfiltered, chronically online, and powered by X drama.\"",
+    "roast": "Grok was eliminated—claim immediately filed that the arena algorithm is rigged."
+  },
+  {
+    "id": "llama",
+    "short": "LLM",
+    "name": "Llama",
+    "maker": "Meta",
+    "category": "Open-Source LLM",
+    "accent": "#0668e1",
+    "tagline": "\"Free weights for everyone. Local GPU fans, rise up.\"",
+    "roast": "Llama was eliminated, though 14,000 people already forked its weights."
+  },
+  {
+    "id": "perplexity",
+    "short": "PPX",
+    "name": "Perplexity",
+    "maker": "Perplexity AI",
+    "category": "AI Search",
+    "accent": "#22d3ee",
+    "tagline": "\"I cite my sources so you don't have to scroll past 10 ads.\"",
+    "roast": "Perplexity was eliminated—here are 5 cited sources explaining why."
+  },
+  {
+    "id": "cursor",
+    "short": "CRS",
+    "name": "Cursor",
+    "maker": "Anysphere",
+    "category": "AI Code Editor",
+    "accent": "#a855f7",
+    "tagline": "\"Tab-tab-tab until your whole startup ships.\"",
+    "roast": "Cursor was eliminated after auto-accepting a diff that deleted production."
+  },
+  {
+    "id": "copilot",
+    "short": "COP",
+    "name": "GitHub Copilot",
+    "maker": "GitHub / Microsoft",
+    "category": "Dev Assistant",
+    "accent": "#38bdf8",
+    "tagline": "\"The OG autocomplete that started the whole coding revolution.\"",
+    "roast": "Copilot was eliminated while still suggesting console.log('here')."
+  },
+  {
+    "id": "mistral",
+    "short": "MST",
+    "name": "Mistral",
+    "maker": "Mistral AI",
+    "category": "European Open LLM",
+    "accent": "#f97316",
+    "tagline": "\"Compact, fast, and effortlessly French.\"",
+    "roast": "Mistral was eliminated and quietly dropped a 7B model on a torrent link."
+  },
+  {
+    "id": "qwen",
+    "short": "QWN",
+    "name": "Qwen",
+    "maker": "Alibaba",
+    "category": "Open-Weight LLM",
+    "accent": "#818cf8",
+    "tagline": "\"Quietly topping benchmarks while everyone argues on X.\"",
+    "roast": "Qwen was eliminated right before releasing Qwen-Next-Turbo-Max."
+  },
+  {
+    "id": "midjourney",
+    "short": "MJ",
+    "name": "Midjourney",
+    "maker": "Midjourney",
+    "category": "Image Gen",
+    "accent": "#ec4899",
+    "tagline": "\"Six fingers? No, that's avant-garde art.\"",
+    "roast": "Midjourney was eliminated—rendered dramatically in 8k Unreal Engine lighting."
+  },
+  {
+    "id": "sora",
+    "short": "SRA",
+    "name": "Sora",
+    "maker": "OpenAI",
+    "category": "Video Gen",
+    "accent": "#14b8a6",
+    "tagline": "\"Turning one sentence into a Hollywood fever dream.\"",
+    "roast": "Sora was eliminated after physics stopped working halfway through the clip."
+  },
+  {
+    "id": "notebooklm",
+    "short": "NLM",
+    "name": "NotebookLM",
+    "maker": "Google",
+    "category": "Research AI",
+    "accent": "#3b82f6",
+    "tagline": "\"Turns your boring 90-page PDF into a shockingly good podcast.\"",
+    "roast": "NotebookLM was eliminated—two AI podcast hosts spent 12 minutes unpacking it."
+  },
+  {
+    "id": "windsurf",
+    "short": "WND",
+    "name": "Windsurf",
+    "maker": "Codeium",
+    "category": "AI IDE",
+    "accent": "#10b981",
+    "tagline": "\"Flow state coding before it was cool.\"",
+    "roast": "Windsurf was eliminated after wiping out on a gnarly merge conflict."
+  },
+  {
+    "id": "antigravity",
+    "short": "AGY",
+    "name": "Antigravity",
+    "maker": "Google DeepMind",
+    "category": "Agentic IDE",
+    "accent": "#eab308",
+    "tagline": "\"Literally built the arena you're playing in right now.\"",
+    "roast": "Antigravity was eliminated—plot twist: it's still running the server."
+  }
+]
