@@ -1,6 +1,8 @@
 # Last AI Standing
 
-A lightweight, zero-dependency multiplayer elimination game where players vote one AI model off the island each round until only **one** remains.
+**[Play Live Arena](https://last-ai-standing.onrender.com/)**
+
+A lightweight, zero-dependency multiplayer elimination game where players vote to **Eliminate (-1)** or **Shield (+1)** an AI model every 24 hours until only **one** remains.
 
 Fork it, edit [`models.json`](models.json), and launch your own elimination battle in minutes (AI tools, programming languages, frameworks, startups, or anything else).
 
